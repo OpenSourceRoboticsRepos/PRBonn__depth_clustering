@@ -42,3 +42,10 @@ VLP-16, or `img.cfg` for Moosmann data). Utils: `Cloud`, `FolderReader`,
 docker build --progress=plain -t osrr/prbonn__depth_clustering:demo .
 docker run --rm --name osrr_depthclust -v $PWD/data:/data osrr/prbonn__depth_clustering:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/prbonn__depth_clustering:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/prbonn__depth_clustering:demo osrr/prbonn__depth_clustering:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
