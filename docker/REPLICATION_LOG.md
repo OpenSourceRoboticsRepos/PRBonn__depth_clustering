@@ -57,7 +57,8 @@ Comparison with the paper: the paper's key claim is segmentation of 64-beam scan
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2016/repos/PRBonn__depth_clustering
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/PRBonn__depth_clustering.git
+cd PRBonn__depth_clustering
 docker build --progress=plain -t osrr/prbonn__depth_clustering:demo .
 docker run --rm --name osrr_depthclust -v /data/ecervera/replication_scratch/PRBonn__depth_clustering/data:/data osrr/prbonn__depth_clustering:demo
 ```
