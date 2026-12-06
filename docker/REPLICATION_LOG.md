@@ -10,17 +10,17 @@ ros: ROS 1 Melodic (optional; used for catkin, ROS nodes built but not run)
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/benchmark/CMakeLists.txt, docker/benchmark/dc_benchmark.cpp
 base_image: ros:melodic-perception
-gpu_required: no
+gpu_required: "no"
 data: downloaded Moosmann Velodyne SLAM scenario1 (HDL-64 depth PNGs, 146 MB zip, 2513 scans)
 demo: ctest (gtest suite) + headless benchmark running the paper's pipeline (depth ground removal + range-image angle-based labeling, params of show_objects_moosmann) on all 2513 scans, printing per-scan time and segment count
 run_command: docker build --progress=plain -t osrr/prbonn__depth_clustering:demo . && docker run --rm --name osrr_depthclust -v <cache>:/data osrr/prbonn__depth_clustering:demo
 result: success
-result_detail: gtest 89/89 passed; Moosmann scenario1 2513 HDL-64 scans: ground removal + segmentation mean 6.74 ms/scan (median 6.44, p95 9.61; labeling alone 2.54 ms, ground removal 1.16 ms), 105.5 segments/scan (12-166), host load ~7 on 16 cores, CPU only
+result_detail: "gtest 89/89 passed; Moosmann scenario1 2513 HDL-64 scans: ground removal + segmentation mean 6.74 ms/scan (median 6.44, p95 9.61; labeling alone 2.54 ms, ground removal 1.16 ms), 105.5 segments/scan (12-166), host load ~7 on 16 cores, CPU only"
 fixes: QGLViewer/Qt5 libs required by CMake even headless (installed libqglviewer-dev-qt5); catkin_package() unconditional -> build on ros:melodic-perception like upstream travis; libs land in build/devel/lib (catkin) not lib/; en_US.UTF-8 locale missing in base image (std::runtime_error in ProjectionParams::FromConfigFile) -> locale-gen; examples are Qt viewer only -> added headless benchmark client
 image_size: 2.36 GB
 build_minutes: 2
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
